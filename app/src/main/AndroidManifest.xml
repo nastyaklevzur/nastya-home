@@ -9,7 +9,8 @@
 
     <queries>
         <package android:name="top.rootu.lampa" />
-        <package android:name="org.smarttube.stable" />
+        <package android:name="ru.rutube.app.tv" />
+        <package android:name="com.google.android.youtube.tv" />
         <package android:name="ru.vk.store.tv" />
         <package android:name="ru.kinopoisk.tv" />
         <package android:name="org.videolan.vlc" />
@@ -53,19 +54,7 @@
             android:exported="true"
             android:theme="@android:style/Theme.NoDisplay" />
 
-        <activity
-            android:name=".DetailsActivity"
-            android:exported="false"
-            android:screenOrientation="landscape" />
-
-        <activity
-            android:name=".FavoritesActivity"
-            android:exported="false"
-            android:screenOrientation="landscape" />
-
-        <activity
-            android:name=".RecommendationsActivity"
-            android:exported="false"
+        <activity android:name=".CamsActivity" android:exported="false"
             android:screenOrientation="landscape" />
 
         <activity

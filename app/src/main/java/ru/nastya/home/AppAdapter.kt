@@ -1,19 +1,16 @@
 package ru.nastya.home
 
-import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 
 class AppAdapter(
     private val onClick: (AppShortcut) -> Unit,
-    /** Разметка плитки: item_app (узкая, на «Кино») или item_app_large (вкладка «Приложения»). */
-    private val layoutRes: Int = R.layout.item_app,
+    private val layoutRes: Int = R.layout.item_app_large,
 ) : RecyclerView.Adapter<AppAdapter.VH>() {
 
     private val items = ArrayList<AppShortcut>()
@@ -48,11 +45,7 @@ class AppAdapter(
         fun bind(s: AppShortcut) {
             label.text = s.label
             icon.setImageDrawable(s.icon)
-            icon.imageTintList = if (s.id == AppCatalog.REFRESH) {
-                ColorStateList.valueOf(ContextCompat.getColor(icon.context, R.color.cream))
-            } else {
-                null
-            }
+            icon.imageTintList = null
         }
     }
 }

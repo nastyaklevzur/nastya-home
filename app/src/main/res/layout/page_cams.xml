@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Вкладка «Камеры LIVE»: сетка всех видимых камер -->
+<!-- Полный список камер. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/pageCams"
     android:layout_width="match_parent"
@@ -9,15 +9,15 @@
     android:orientation="vertical"
     android:paddingTop="6dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="48dp"
-        android:fontFamily="sans-serif-medium"
-        android:text="@string/tab_cams"
-        android:textColor="@color/cream"
-        android:textSize="17sp" />
-
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="48dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/btnBack" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:background="@drawable/chip_bg" android:focusable="true" android:clickable="true"
+            android:padding="8dp" android:text="@string/back" android:textColor="@color/chip_text" android:textSize="14sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="16dp" android:fontFamily="sans-serif-medium"
+            android:text="@string/section_cams" android:textColor="@color/cream" android:textSize="17sp" />
+    </LinearLayout>
     <!-- 6 колонок по 140dp: (960 - 2*40 - 5*8) / 6 = 140dp -->
     <androidx.leanback.widget.VerticalGridView
         android:id="@+id/gridCams"

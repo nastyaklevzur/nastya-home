@@ -12,7 +12,7 @@ object Posters {
     private fun bundled(ctx: Context, dir: String): Set<String> =
         bundled.getOrPut(dir) { ctx.assets.list(dir)?.toSet() ?: emptySet() }
 
-    fun load(view: ImageView, url: String?, fileName: String?, assetDir: String = "posters", placeholder: Int = R.drawable.poster_placeholder) {
+    fun load(view: ImageView, url: String?, fileName: String?, assetDir: String = "cams", placeholder: Int = R.drawable.cam_placeholder) {
         val fallback = fileName?.takeIf { it in bundled(view.context, assetDir) }
             ?.let { RemoteStore.ASSET_BASE + assetDir + "/" + it }
         val primary = url ?: fallback

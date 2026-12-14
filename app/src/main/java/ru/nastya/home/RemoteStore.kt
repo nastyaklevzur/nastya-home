@@ -5,14 +5,14 @@ import android.util.Log
 import java.io.File
 
 /**
- * Файлы данных (movies.json, cams.json) живут в корне репозитория и скачиваются с GitHub.
+ * Список камер (cams.json) живут в корне репозитория и скачиваются с GitHub.
  * Удачная загрузка кэшируется в filesDir; если сети нет — кэш, если и его нет — копия из assets.
  */
 object RemoteStore {
     private const val TAG = "NastyaHome"
     const val ASSET_BASE = "file:///android_asset/"
 
-    /** Откуда брать файлы; относительные пути (постеры, превью) берутся с того же адреса. */
+    /** Откуда брать файлы; относительные пути (превью) берутся с того же адреса. */
     val REMOTE_BASES = listOf(
         "https://raw.githubusercontent.com/nastyaklevzur/nastya-home/main/",
         "https://cdn.jsdelivr.net/gh/nastyaklevzur/nastya-home@main/",
