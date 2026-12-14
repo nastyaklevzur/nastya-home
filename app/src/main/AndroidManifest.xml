@@ -10,7 +10,7 @@
     <queries>
         <package android:name="top.rootu.lampa" />
         <package android:name="ru.rutube.app.tv" />
-        <package android:name="com.google.android.youtube.tv" />
+        <package android:name="org.smarttube.stable" />
         <package android:name="ru.vk.store.tv" />
         <package android:name="ru.kinopoisk.tv" />
         <package android:name="org.videolan.vlc" />

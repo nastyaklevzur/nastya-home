@@ -11,7 +11,7 @@ object Launcher {
     const val RUTUBE = "ru.rutube.app.tv"
     const val LAMPA = "top.rootu.lampa"
     const val KINOPOISK = "ru.kinopoisk.tv"
-    const val YOUTUBE_TV = "com.google.android.youtube.tv"
+    const val SMARTTUBE = "org.smarttube.stable"
     const val VLC = "org.videolan.vlc"
     const val TV_SETTINGS = "com.android.tv.settings"
 

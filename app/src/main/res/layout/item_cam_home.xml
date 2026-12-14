@@ -1,0 +1,16 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="217dp" android:layout_height="116dp"
+    android:background="@drawable/app_bg" android:clickable="true" android:focusable="true" android:clipChildren="false">
+    <FrameLayout android:id="@+id/camFrame" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="3dp"
+        android:background="@drawable/poster_bg" android:foreground="@drawable/focus_ring" android:duplicateParentState="true" android:outlineProvider="background">
+        <ImageView android:id="@+id/camPreview" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="@null"/>
+        <View android:layout_width="match_parent" android:layout_height="64dp" android:layout_gravity="bottom" android:background="@drawable/cam_scrim"/>
+        <TextView android:id="@+id/camTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+            android:layout_marginStart="12dp" android:layout_marginEnd="10dp" android:layout_marginBottom="9dp" android:includeFontPadding="false"
+            android:fontFamily="@font/prata" android:textSize="15sp" android:textColor="@color/cream" android:maxLines="1" android:ellipsize="end"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|end"
+            android:layout_margin="7dp" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:background="@drawable/badge_bg" android:gravity="center_vertical">
+            <View android:layout_width="5dp" android:layout_height="5dp" android:background="@drawable/live_dot"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:text="@string/live" android:textSize="8sp" android:fontFamily="sans-serif-medium" android:textColor="@color/cream"/>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

@@ -12,7 +12,7 @@ import java.util.concurrent.Executors
 class CamsActivity : AppCompatActivity() {
     private val executor = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
-    private val adapter = CamAdapter { startActivity(PlayerActivity.intent(this, it)) }
+    private val adapter = CamAdapter(onClick = { startActivity(PlayerActivity.intent(this, it)) })
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

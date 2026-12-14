@@ -12,8 +12,8 @@ object AppCatalog {
     private val movieKnown = listOf(
         Launcher.RUTUBE to "RuTube",
         Launcher.KINOPOISK to "Кинопоиск",
-        Launcher.YOUTUBE_TV to "YouTube",
-        Launcher.LAMPA to "LAMPA",
+        Launcher.SMARTTUBE to "YouTube",
+        Launcher.LAMPA to "Lampa",
     )
 
     private val systemKnown = listOf(

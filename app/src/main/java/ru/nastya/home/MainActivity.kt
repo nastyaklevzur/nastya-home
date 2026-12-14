@@ -9,6 +9,7 @@ import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.animation.AnimationUtils
+import android.widget.ImageView
 import android.widget.FrameLayout
 import android.widget.ScrollView
 import android.widget.TextSwitcher
@@ -26,14 +27,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var scroll: ScrollView
     private lateinit var mainColumn: View
     private lateinit var tvFooter: TextView
-    private lateinit var btnProfile: TextView
+    private lateinit var btnProfile: ImageView
     private lateinit var btnToCams: TextView
     private lateinit var camsHeader: View
     private lateinit var tvHello: TextView
+    private lateinit var tvName: TextView
     private lateinit var tvGreeting: TextView
     private lateinit var tvClock: TextView
     private lateinit var tvDate: TextView
-    private lateinit var tvWeatherIcon: TextView
+    private lateinit var tvWeatherIcon: ImageView
     private lateinit var tvWeatherTemp: TextView
     private lateinit var tvWeatherDesc: TextView
     private lateinit var tvNewsLabel: TextView
@@ -50,9 +52,9 @@ class MainActivity : AppCompatActivity() {
     private var news: List<String> = emptyList()
     private var newsIndex = 0
     private var splash: Splash? = null
-    private val camAdapter = CamAdapter { startActivity(PlayerActivity.intent(this, it)) }
+    private val camAdapter = CamAdapter(onClick = { startActivity(PlayerActivity.intent(this, it)) }, home = true)
     private val movieAppsAdapter = AppAdapter(onClick = ::onAppClick, layoutRes = R.layout.item_app_large)
-    private val systemAppsAdapter = AppAdapter(onClick = ::onAppClick, layoutRes = R.layout.item_app_large)
+    private val systemAppsAdapter = AppAdapter(onClick = ::onAppClick, layoutRes = R.layout.item_app_compact)
     private val clockTick = object : Runnable {
         override fun run() {
             updateClockAndGreeting()
@@ -77,6 +79,7 @@ class MainActivity : AppCompatActivity() {
         btnToCams = findViewById(R.id.btnToCams)
         camsHeader = findViewById(R.id.camsHeader)
         tvHello = findViewById(R.id.tvHello)
+        tvName = findViewById(R.id.tvName)
         tvGreeting = findViewById(R.id.tvGreeting)
         tvClock = findViewById(R.id.tvClock)
         tvDate = findViewById(R.id.tvDate)
@@ -92,7 +95,7 @@ class MainActivity : AppCompatActivity() {
 
         for (row in listOf(rvCams, rvAppsMovies, rvAppsSystem)) {
             row.setNumRows(1)
-            row.setHorizontalSpacing((14 * resources.displayMetrics.density).toInt())
+            row.setHorizontalSpacing((7 * resources.displayMetrics.density).toInt())
             row.setItemViewCacheSize(12)
         }
         rvCams.adapter = camAdapter
@@ -220,9 +223,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateClockAndGreeting() {
         val now = Calendar.getInstance()
-        val g = Greetings.forHour(now.get(Calendar.HOUR_OF_DAY), Profile.name(this))
+        val g = Greetings.homeForHour(now.get(Calendar.HOUR_OF_DAY), Profile.name(this))
         tvHello.text = g.hello
-        tvGreeting.text = g.text
+        tvName.text = g.text
+        tvName.visibility = if (g.text.isEmpty()) View.GONE else View.VISIBLE
         tvClock.text = SimpleDateFormat("HH:mm", ru).format(now.time)
         tvDate.text = SimpleDateFormat("EEEE, d MMMM", ru).format(now.time)
             .replaceFirstChar { if (it.isLowerCase()) it.titlecase(ru) else it.toString() }
@@ -230,14 +234,21 @@ class MainActivity : AppCompatActivity() {
 
     private fun showWeather(w: Weather?) {
         if (w == null) {
-            tvWeatherIcon.text = "🌡️"
+            tvWeatherIcon.setImageResource(R.drawable.weather_cloud)
             tvWeatherTemp.text = "—"
             tvWeatherDesc.text = getString(R.string.weather_loading)
             return
         }
-        tvWeatherIcon.text = w.emoji
+        tvWeatherIcon.setImageResource(when {
+            w.description.contains("снег", ignoreCase = true) -> R.drawable.weather_snow
+            w.description.contains("дожд", ignoreCase = true) || w.description.contains("лив", ignoreCase = true) -> R.drawable.weather_rain
+            w.emoji.contains("☀") -> R.drawable.weather_sun
+            w.emoji.contains("🌙") -> R.drawable.weather_moon
+            else -> R.drawable.weather_cloud
+        })
         tvWeatherTemp.text = w.tempText
-        tvWeatherDesc.text = w.detailsText
+        tvWeatherDesc.text = getString(R.string.city)
+        findViewById<View>(R.id.weatherBox).contentDescription = w.detailsText
     }
 
     // ----- Новости -----
@@ -246,7 +257,8 @@ class MainActivity : AppCompatActivity() {
         newsSwitcher.setFactory {
             TextView(this).apply {
                 setTextColor(getColor(R.color.cream))
-                textSize = 14f
+                typeface = resources.getFont(R.font.prata)
+                textSize = 13f
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
                 gravity = Gravity.CENTER_VERTICAL
@@ -257,7 +269,8 @@ class MainActivity : AppCompatActivity() {
         }
         newsSwitcher.inAnimation = AnimationUtils.loadAnimation(this, R.anim.news_in)
         newsSwitcher.outAnimation = AnimationUtils.loadAnimation(this, R.anim.news_out)
-        tvNewsLabel.text = "📰 " + NewsRepository.FEEDS.first().name
+        tvNewsLabel.text = getString(R.string.news_label)
+        tvNewsLabel.contentDescription = NewsRepository.FEEDS.first().name
     }
 
     private fun showNews(list: List<String>) {
@@ -280,7 +293,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showCams(data: CamsData) {
-        tvCams.text = data.title
+        tvCams.setText(R.string.section_cams)
         camAdapter.submit(data.homeCams)
         val visible = if (data.cams.isEmpty()) View.GONE else View.VISIBLE
         camsHeader.visibility = visible

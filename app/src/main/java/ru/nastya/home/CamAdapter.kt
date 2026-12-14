@@ -9,7 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-class CamAdapter(private val onClick: (Cam) -> Unit) : RecyclerView.Adapter<CamAdapter.VH>() {
+class CamAdapter(private val onClick: (Cam) -> Unit, private val home: Boolean = false) : RecyclerView.Adapter<CamAdapter.VH>() {
 
     private val items = ArrayList<Cam>()
 
@@ -20,7 +20,7 @@ class CamAdapter(private val onClick: (Cam) -> Unit) : RecyclerView.Adapter<CamA
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH =
-        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_cam, parent, false))
+        VH(LayoutInflater.from(parent.context).inflate(if (home) R.layout.item_cam_home else R.layout.item_cam, parent, false))
 
     override fun getItemCount(): Int = items.size
 
@@ -34,7 +34,7 @@ class CamAdapter(private val onClick: (Cam) -> Unit) : RecyclerView.Adapter<CamA
         init {
             frame.clipToOutline = true
             view.setOnFocusChangeListener { v, hasFocus ->
-                val scale = if (hasFocus) 1.08f else 1f
+                val scale = if (hasFocus) 1.025f else 1f
                 v.animate().scaleX(scale).scaleY(scale)
                     .setDuration(160).setInterpolator(DecelerateInterpolator()).start()
                 val d = v.resources.displayMetrics.density
@@ -44,7 +44,8 @@ class CamAdapter(private val onClick: (Cam) -> Unit) : RecyclerView.Adapter<CamA
         }
 
         fun bind(c: Cam) {
-            title.text = c.label
+            title.text = if (home) c.title else c.label
+            itemView.contentDescription = c.label
             Posters.loadCam(preview, c)
         }
     }

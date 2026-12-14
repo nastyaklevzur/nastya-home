@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Кукурузя</string>
     <string name="section_movies">Кино</string>
-    <string name="section_cams">Онлайн-камеры</string>
+    <string name="section_cams">Камеры</string>
     <string name="section_apps">Приложения</string>
     <string name="back">Назад</string>
     <string name="retry">Ещё раз</string>
@@ -31,5 +31,11 @@
     <string name="profile_later">Позже</string>
     <string name="profile_cancel">Отмена</string>
     <string name="credits_author">Настя Клевцур</string>
-    <string name="footer">%1$s · версия %2$s (сборка %3$d) · © %4$d %5$s</string>
+    <string name="footer">%1$s · %2$s (%3$d) · © %4$d %5$s</string>
+    <string name="wordmark">КУКУРУЗЯ</string>
+    <string name="at_home">Дома хорошо.</string>
+    <string name="news_label">СЕЙЧАС В ГОРОДЕ</string>
+    <string name="cams_subtitle">Мир прямо сейчас</string>
+    <string name="remote_hint">OK — открыть</string>
+    <string name="city">Калининград</string>
 </resources>
