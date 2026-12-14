@@ -37,19 +37,26 @@
         <item name="android:focusable">true</item>
     </style>
 
-    <!-- Чип вкладки верхнего ряда -->
-    <style name="TabChip">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginEnd">8dp</item>
-        <item name="android:background">@drawable/tab_bg</item>
-        <item name="android:focusable">true</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:paddingStart">14dp</item>
+    <style name="HomeSection">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginStart">36dp</item>
+        <item name="android:layout_marginEnd">36dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:fontFamily">@font/prata</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/cream</item>
+    </style>
+    <style name="HomeRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:paddingStart">34dp</item>
+        <item name="android:paddingEnd">34dp</item>
         <item name="android:paddingTop">4dp</item>
-        <item name="android:paddingEnd">14dp</item>
         <item name="android:paddingBottom">4dp</item>
-        <item name="android:textColor">@color/tab_text</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:clipChildren">false</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:descendantFocusability">afterDescendants</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
     </style>
 </resources>

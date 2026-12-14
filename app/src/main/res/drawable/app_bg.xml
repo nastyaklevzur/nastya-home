@@ -1,16 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_focused="true">
-        <shape android:shape="rectangle">
-            <solid android:color="@color/card_focused" />
-            <stroke android:width="2dp" android:color="@color/cream" />
-            <corners android:radius="16dp" />
-        </shape>
-    </item>
-    <item>
-        <shape android:shape="rectangle">
-            <solid android:color="@color/card" />
-            <corners android:radius="16dp" />
-        </shape>
-    </item>
+    <item android:state_focused="true"><layer-list>
+        <item><shape><solid android:color="#32F4B568"/><corners android:radius="12dp"/></shape></item>
+        <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp"><shape>
+            <gradient android:angle="270" android:startColor="#4B3026" android:endColor="#24171D"/>
+            <stroke android:width="1.5dp" android:color="#FFE3B7"/><corners android:radius="10dp"/>
+        </shape></item>
+    </layer-list></item>
+    <item><inset android:inset="2dp"><shape>
+        <gradient android:angle="270" android:startColor="#E02C2129" android:centerColor="#E021181F" android:endColor="#E02D1B22"/>
+        <stroke android:width="0.7dp" android:color="#554A3A45"/><corners android:radius="10dp"/>
+    </shape></inset></item>
 </selector>

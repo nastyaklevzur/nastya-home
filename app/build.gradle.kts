@@ -1,26 +1,14 @@
-import java.util.Properties
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
 
-// Вшитый fallback: movies.json, cams.json, постеры и превью камер из корня репозитория попадают в assets при сборке.
+// Список и превью камер попадают в assets для работы без сети.
 val bundledAssets = layout.buildDirectory.dir("generated/bundledAssets")
 val syncBundledAssets by tasks.registering(Sync::class) {
-    from(rootDir.resolve("movies.json"))
     from(rootDir.resolve("cams.json"))
-    from(rootDir.resolve("posters")) { into("posters") }
     from(rootDir.resolve("cams")) { into("cams") }
     into(bundledAssets)
-}
-
-// Токен GitHub для отправки state.json (fine-grained, только Contents этого репозитория).
-// Лежит в local.properties (в .gitignore): github.token=github_pat_...  Нет токена — синхронизация выключена.
-val githubToken: String = Properties().let { props ->
-    val f = rootProject.file("local.properties")
-    if (f.exists()) f.inputStream().use { props.load(it) }
-    props.getProperty("github.token", "").trim()
 }
 
 android {
@@ -31,11 +19,10 @@ android {
         applicationId = "ru.nastya.home"
         minSdk = 28
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.0"
+        versionCode = 9
+        versionName = "1.1"
         ndk { abiFilters += listOf("armeabi-v7a") }
         resourceConfigurations += listOf("ru")
-        buildConfigField("String", "GITHUB_TOKEN", "\"$githubToken\"")
     }
 
     buildFeatures {

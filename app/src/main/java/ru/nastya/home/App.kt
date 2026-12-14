@@ -13,7 +13,7 @@ class App : Application(), ImageLoaderFactory {
         .memoryCache { MemoryCache.Builder(this).maxSizePercent(0.15).build() }
         .diskCache {
             DiskCache.Builder()
-                .directory(cacheDir.resolve("posters"))
+                .directory(cacheDir.resolve("images"))
                 .maxSizeBytes(64L * 1024 * 1024)
                 .build()
         }

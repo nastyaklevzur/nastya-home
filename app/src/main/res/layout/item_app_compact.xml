@@ -1,0 +1,14 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="174dp" android:layout_height="38dp"
+    android:background="@drawable/app_bg" android:clickable="true" android:focusable="true" android:clipChildren="false" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="12dp">
+        <ImageView android:id="@+id/icon" android:layout_width="24dp" android:layout_height="24dp" android:scaleType="fitCenter" android:contentDescription="@null"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+            <TextView android:id="@+id/label" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false"
+                android:fontFamily="@font/prata" android:textSize="16sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="16sp" android:autoSizeStepGranularity="1sp"
+                android:ellipsize="end" android:maxLines="1" android:textColor="@color/cream"/>
+            <TextView android:id="@+id/appSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="9sp" android:textColor="@color/muted" android:visibility="gone"/>
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="top|end" android:layout_margin="10dp" android:duplicateParentState="true" android:background="@drawable/focus_dot"/>
+</FrameLayout>

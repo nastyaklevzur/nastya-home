@@ -4,6 +4,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class GreetingsTest {
+    @Test fun homeHeroPersonalization() {
+        assertEquals(Greetings.Greeting("Добрый вечер,", "Настя."), Greetings.homeForHour(20, "  Настя  "))
+        assertEquals(Greetings.Greeting("Добрый вечер.", ""), Greetings.homeForHour(20, " "))
+        assertEquals(Greetings.Greeting("Доброе утро.", ""), Greetings.homeForHour(5))
+        assertEquals(Greetings.Greeting("Добрый день,", "Аня."), Greetings.homeForHour(12, "Аня"))
+        assertEquals(Greetings.Greeting("Доброй ночи,", "Настя."), Greetings.homeForHour(23, "Настя"))
+    }
+
     @Test fun withName() {
         assertEquals("Доброе утро, Настя ☀️", Greetings.forHour(8, "Настя").hello)
         assertEquals("Добрый день, Настя 🌤️", Greetings.forHour(13, "Настя").hello)
